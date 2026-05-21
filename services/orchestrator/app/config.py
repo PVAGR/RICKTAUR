@@ -12,6 +12,8 @@ class Settings(BaseSettings):
 
     memory_backend: str = "sqlite"
     memory_sqlite_path: str = "/data/rick_taur_os.sqlite3"
+    memory_gateway_url: str = ""
+    memory_gateway_api_key: str = ""
 
     openai_api_key: str = ""
     openai_base_url: str = "https://api.openai.com/v1"
@@ -28,4 +30,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-

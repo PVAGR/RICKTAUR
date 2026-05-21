@@ -6,7 +6,7 @@ from .auth import require_admin_key
 from .config import settings
 from .github_client import GitHubClient
 from .llm_client import LLMClient
-from .memory_store import SQLiteMemoryStore
+from .memory_store import MemoryGatewayStore, MemoryStore, SQLiteMemoryStore
 from .models import ChatRequest, ChatResponse, MemoryEventInput, MemorySearchRequest
 
 app = FastAPI(title="Rick Taur OS Orchestrator", version="0.1.0")
@@ -18,7 +18,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-memory_store = SQLiteMemoryStore(sqlite_path=settings.memory_sqlite_path)
+def build_memory_store() -> MemoryStore:
+    if settings.memory_backend.lower() == "gateway":
+        if not settings.memory_gateway_url:
+            raise RuntimeError("MEMORY_BACKEND=gateway requires MEMORY_GATEWAY_URL")
+        return MemoryGatewayStore(
+            base_url=settings.memory_gateway_url,
+            api_key=settings.memory_gateway_api_key,
+        )
+    return SQLiteMemoryStore(sqlite_path=settings.memory_sqlite_path)
+
+
+memory_store = build_memory_store()
 llm_client = LLMClient(
     api_key=settings.openai_api_key,
     base_url=settings.openai_base_url,
@@ -83,4 +94,3 @@ async def memory_search(req: MemorySearchRequest) -> dict:
             for event in events
         ]
     }
-

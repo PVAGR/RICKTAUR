@@ -58,6 +58,13 @@ Set these env vars in `.env`:
 
 The worker periodically snapshots repo state into memory so your twin can reference current project context.
 
+## Memory modes
+
+- `MEMORY_BACKEND=sqlite` (default): local persistent memory
+- `MEMORY_BACKEND=gateway`: connect to external memory service (Mem0/Zep-style adapter)
+  - set `MEMORY_GATEWAY_URL`
+  - set `MEMORY_GATEWAY_API_KEY` (if required)
+
 ## Model providers
 
 The orchestrator supports OpenAI-compatible endpoints:

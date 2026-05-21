@@ -1,10 +1,10 @@
 from .github_client import GitHubClient
 from .llm_client import LLMClient
-from .memory_store import SQLiteMemoryStore
+from .memory_store import MemoryStore
 
 
 class TwinAgent:
-    def __init__(self, memory: SQLiteMemoryStore, llm: LLMClient, github: GitHubClient) -> None:
+    def __init__(self, memory: MemoryStore, llm: LLMClient, github: GitHubClient) -> None:
         self.memory = memory
         self.llm = llm
         self.github = github
@@ -42,4 +42,3 @@ class TwinAgent:
         )
         self.memory.add_event(user_id, session_id, "github_snapshot", str(snapshot))
         return summary
-
