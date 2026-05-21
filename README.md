@@ -38,6 +38,17 @@ docker compose up --build
 - Web UI: `http://localhost:5173`
 - Backend health: `http://localhost:8000/health`
 
+## Create GitHub repo from this project
+
+If your machine has no `gh` CLI auth, use the included script:
+
+```bash
+export GITHUB_TOKEN=your_token_here
+./scripts/create_github_repo.sh rick-taur-os true
+git remote add origin https://github.com/<your-username>/rick-taur-os.git
+git push -u origin main
+```
+
 ## GitHub integration
 
 Set these env vars in `.env`:
@@ -79,4 +90,3 @@ Recommended runtime split:
 - admin endpoints protected by `X-Admin-Key`
 - CORS allowlist configurable via `CORS_ORIGINS`
 - no secrets committed; use env only
-
